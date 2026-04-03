@@ -18,7 +18,6 @@ class ConversationHistory:
             content = json.dumps(content)
         self.history.append({"role": role, "content": str(content)})
 
-        # Keep only the last `max_turns` exchanges (user+assistant)
         if len(self.history) > self.max_turns * 2:
             self.history = self.history[-self.max_turns * 2 :]
 
