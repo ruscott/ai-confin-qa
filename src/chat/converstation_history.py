@@ -30,8 +30,3 @@ class ConversationHistory:
             content = msg["content"]
             lines.append(f"{role}: {content}")
         return "\n\n".join(lines)
-
-    def get_user_messages(self) -> list[str]:
-        """Get all user messages in the history."""
-        messages = [f"USER: {msg['content']}" for msg in self.history if msg["role"] == "user"]
-        return "\n\n".join(messages)
